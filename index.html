@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Uma pergunta para a Ranhosa ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #edf4d8;
+    color: #35412d;
+    overflow: hidden;
+}
+
+.card {
+    width: 92%;
+    max-width: 500px;
+    background: #fffdf8;
+    padding: 30px 24px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(60, 70, 40, 0.15);
+}
+
+.heart {
+    font-size: 55px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+h1 {
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    min-height: 70px;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 16px;
+    padding: 15px 24px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.yes {
+    background: #a9c875;
+    color: white;
+}
+
+.no {
+    background: #eeeae2;
+    color: #6b665d;
+    position: relative;
+    transition: transform 0.15s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #dce5c8;
+    border-radius: 15px;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.next {
+    margin-top: 18px;
+    background: #a9c875;
+    color: white;
+}
+
+.foods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.food {
+    background: #f6f3e9;
+    border: 2px solid transparent;
+    padding: 17px 10px;
+    border-radius: 18px;
+    font-size: 17px;
+}
+
+.food.selected {
+    border-color: #a9c875;
+    background: #edf5d8;
+}
+
+.small {
+    font-size: 13px;
+    color: #888;
+}
+
+.final {
+    font-size: 21px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="card">
+
+    <!-- PERGUNTA 1 -->
+    <div id="step1">
+
+        <div class="heart">❤️</div>
+
+        <h1>Ranhosa, tenho uma pergunta...</h1>
+
+        <p>
+            Queres ter um date comigo quando vieres cá a Holanda?
+        </p>
+
+        <div class="buttons">
+
+            <button class="yes" onclick="nextStep(2)">
+                SIM ❤️
+            </button>
+
+            <button class="no" id="noButton">
+                NAHHH,ÉS MUITO CEGO 😭
+            </button>
+
+        </div>
+
+        <p class="small">
+            P.S. A opção “não” parece não funcionar...
+        </p>
+
+    </div>
+
+
+    <!-- DIA -->
+    <div id="step2" class="hidden">
+
+        <div class="heart">🥰</div>
+
+        <h1>Acho muito bem!</h1>
+
+        <p>
+            Agora escolhe o dia em específico que queres (Só pode ser de dia 5/9 a 8/9 ❤️
+        </p>
+
+        <input type="date" id="date">
+
+        <br>
+
+        <button class="next" onclick="nextStep(3)">
+            Continuar →
+        </button>
+
+    </div>
+
+
+    <!-- HORA -->
+    <div id="step3" class="hidden">
+
+        <div class="heart">🕐</div>
+
+        <h1>E a que horas?</h1>
+
+        <p>
+            Escolhe a hora para o nosso encontro.
+        </p>
+
+        <input type="time" id="time">
+
+        <br>
+
+        <button class="next" onclick="nextStep(4)">
+            Continuar →
+        </button>
+
+    </div>
+
+
+    <!-- COMIDA -->
+    <div id="step4" class="hidden">
+
+        <div class="heart">🍴</div>
+
+        <h1>Agora a parte importante...</h1>
+
+        <p>
+            O que te apetece comer? 👀
+        </p>
+
+        <div class="foods">
+
+            <button class="food" onclick="chooseFood(this, '🍕 Pizza')">
+                🍕<br>Pizza
+            </button>
+
+            <button class="food" onclick="chooseFood(this, '🍔 Hambúrguer')">
+                🍔<br>Hambúrguer
+            </button>
+
+            <button class="food" onclick="chooseFood(this, '🍣 Sushi')">
+                🍣<br>Sushi
+            </button>
+
+            <button class="food" onclick="chooseFood(this, '🍝 Massa')">
+                🍝<br>Massa
+            </button>
+
+            <button class="food" onclick="chooseFood(this, '🌮 Tacos')">
+                🌮<br>Tacos
+            </button>
+
+            <button class="food" onclick="chooseFood(this, '❤️ Escolhes tu')">
+                ❤️<br>Escolhes tu
+            </button>
+
+        </div>
+
+        <button class="next" onclick="finish()">
+            Já sábia que ias escolher isso Toni ❤️
+        </button>
+
+    </div>
+
+
+    <!-- FINAL -->
+    <div id="step5" class="hidden">
+
+        <div class="heart">🥹❤️</div>
+
+        <h1>Está combinado!</h1>
+
+        <p class="final" id="result"></p>
+
+        <p>
+            Mal posso esperar para tentar te ver. (Sou cego) ❤️
+        </p>
+
+        <p>
+            Acho que vais gostar...
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let selectedFood = "";
+
+
+/* BOTÃO NÃO */
+
+const noButton = document.getElementById("noButton");
+
+function moveButton() {
+
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 120 - 60;
+
+    noButton.style.transform =
+        `translate(${x}px, ${y}px)`;
+}
+
+
+/* PC */
+
+noButton.addEventListener("mouseenter", moveButton);
+
+
+/* TELEMÓVEL */
+
+noButton.addEventListener("touchstart", function(event) {
+
+    event.preventDefault();
+
+    moveButton();
+
+});
+
+
+/* MUDAR PERGUNTAS */
+
+function nextStep(step) {
+
+    if (step === 3) {
+
+        if (!document.getElementById("date").value) {
+
+            alert("Escolhe primeiro um dia ❤️");
+
+            return;
+        }
+
+    }
+
+    if (step === 4) {
+
+        if (!document.getElementById("time").value) {
+
+            alert("Escolhe primeiro uma hora ❤️");
+
+            return;
+        }
+
+    }
+
+    for (let i = 1; i <= 5; i++) {
+
+        document
+            .getElementById("step" + i)
+            .classList.add("hidden");
+
+    }
+
+    document
+        .getElementById("step" + step)
+        .classList.remove("hidden");
+}
+
+
+/* ESCOLHER COMIDA */
+
+function chooseFood(button, food) {
+
+    document
+        .querySelectorAll(".food")
+        .forEach(function(item) {
+
+            item.classList.remove("selected");
+
+        });
+
+    button.classList.add("selected");
+
+    selectedFood = food;
+}
+
+
+/* FINAL */
+
+function finish() {
+
+    if (!selectedFood) {
+
+        alert("Tens de escolher alguma coisa 😭❤️");
+
+        return;
+    }
+
+    const dateValue =
+        document.getElementById("date").value;
+
+    const timeValue =
+        document.getElementById("time").value;
+
+
+    const dateObject =
+        new Date(dateValue + "T00:00:00");
+
+
+    const formattedDate =
+        dateObject.toLocaleDateString(
+            "pt-PT",
+            {
+                weekday: "long",
+                day: "numeric",
+                month: "long"
+            }
+        );
+
+
+    document.getElementById("result").innerHTML =
+
+        formattedDate +
+        "<br>às " +
+        timeValue +
+        "<br>" +
+        selectedFood;
+
+
+    nextStep(5);
+}
+
+</script>
+
+</body>
+</html>
